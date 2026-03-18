@@ -1,0 +1,54 @@
+{
+  "accountId": "1234567890",
+  "containerId": "123456",
+  "containerVersion": {
+    "name": "Workspace",
+    "container": {
+      "name": "Sample GTM Container"
+    },
+    "trigger": [
+      {
+        "triggerId": "10",
+        "name": "Purchase Trigger",
+        "type": "customEvent"
+      },
+      {
+        "triggerId": "11",
+        "name": "Lead Trigger",
+        "type": "customEvent"
+      }
+    ],
+    "tag": [
+      {
+        "tagId": "1",
+        "name": "Meta_Pixel_Purchase_2024-01-01",
+        "type": "html",
+        "firingTriggerId": ["10"],
+        "parameter": [
+          { "key": "pixel_id", "type": "template", "value": "META-12345" },
+          { "key": "event_name", "type": "template", "value": "purchase" }
+        ]
+      },
+      {
+        "tagId": "2",
+        "name": "Meta_Pixel_Purchase_2024-01-01",
+        "type": "html",
+        "firingTriggerId": ["10"],
+        "parameter": [
+          { "key": "pixel_id", "type": "template", "value": "META-12345" },
+          { "key": "event_name", "type": "template", "value": "purchase" }
+        ]
+      },
+      {
+        "tagId": "3",
+        "name": "Media_TikTok_Lead",
+        "type": "html",
+        "firingTriggerId": ["11"],
+        "parameter": [
+          { "key": "pixel_id", "type": "template", "value": "TTQ-778899" },
+          { "key": "event_name", "type": "template", "value": "lead" }
+        ]
+      }
+    ]
+  }
+}

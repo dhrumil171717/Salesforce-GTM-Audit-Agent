@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GTM Audit Tool</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background: #f3f4f6;
+        color: #111827;
+      }
+      .wrap {
+        max-width: 1100px;
+        margin: 24px auto;
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 24px;
+      }
+      h1 {
+        margin-top: 0;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      label {
+        font-size: 14px;
+        font-weight: 600;
+      }
+      input[type="file"],
+      input[type="url"] {
+        width: 100%;
+        margin-top: 8px;
+        padding: 10px;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        box-sizing: border-box;
+      }
+      button {
+        margin-top: 16px;
+        margin-right: 8px;
+        padding: 10px 14px;
+        border: 0;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .primary {
+        background: #2563eb;
+        color: #fff;
+      }
+      .secondary {
+        background: #e5e7eb;
+        color: #111827;
+      }
+      .controls {
+        margin-top: 8px;
+      }
+      .summary {
+        margin-top: 24px;
+        display: grid;
+        grid-template-columns: repeat(7, minmax(120px, 1fr));
+        gap: 12px;
+      }
+      .card {
+        background: linear-gradient(180deg, #ffffff 0%, #f9fafb 100%);
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        padding: 12px;
+        box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
+        min-height: 86px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .card .summary-label {
+        font-size: 15px;
+        line-height: 1.2;
+        min-height: 34px;
+        color: #374151;
+      }
+      .card .value {
+        font-size: 22px;
+        font-weight: 700;
+        margin-top: 4px;
+      }
+      .section {
+        margin-top: 20px;
+      }
+      .collapsible {
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        background: #fff;
+        box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
+        padding: 0 12px 10px 12px;
+      }
+      .collapsible > summary {
+        cursor: pointer;
+        list-style: none;
+        padding: 12px 4px;
+        font-size: 18px;
+        font-weight: 700;
+      }
+      .collapsible > summary::-webkit-details-marker {
+        display: none;
+      }
+      .collapsible > summary::before {
+        content: '▸';
+        margin-right: 8px;
+        color: #4b5563;
+      }
+      .collapsible[open] > summary::before {
+        content: '▾';
+      }
+      .consent-subgroup {
+        border-top: 1px dashed #e5e7eb;
+        margin-top: 8px;
+        padding-top: 8px;
+      }
+      .collapsible-sub {
+        border: 1px solid #eef2f7;
+        border-radius: 8px;
+        background: #fcfcfd;
+        padding: 0 8px 8px 8px;
+      }
+      .collapsible-sub > summary {
+        cursor: pointer;
+        list-style: none;
+        padding: 10px 4px;
+        font-size: 14px;
+        font-weight: 700;
+        color: #374151;
+      }
+      .collapsible-sub > summary::-webkit-details-marker {
+        display: none;
+      }
+      .collapsible-sub > summary::before {
+        content: '▸';
+        margin-right: 8px;
+        color: #6b7280;
+      }
+      .collapsible-sub[open] > summary::before {
+        content: '▾';
+      }
+      .group-intro {
+        margin: 0 4px 10px 4px;
+        padding: 8px 10px;
+        border-radius: 8px;
+        background: #f3f4f6;
+        color: #374151;
+        font-size: 13px;
+        line-height: 1.4;
+      }
+      .finding {
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        padding: 14px 16px;
+        margin-top: 10px;
+        background: #ffffff;
+        box-shadow: 0 2px 4px rgba(17, 24, 39, 0.04);
+      }
+      .severity-high {
+        border-left: 4px solid #dc2626;
+      }
+      .severity-medium {
+        border-left: 4px solid #d97706;
+      }
+      .severity-low {
+        border-left: 4px solid #65a30d;
+      }
+      .finding-title {
+        font-size: 18px;
+        font-weight: 700;
+        line-height: 1.25;
+        margin-bottom: 8px;
+      }
+      .finding-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin-top: 6px;
+        font-size: 14px;
+        line-height: 1.45;
+      }
+      .finding-label {
+        min-width: 68px;
+        font-weight: 600;
+        color: #374151;
+      }
+      .finding-value {
+        color: #111827;
+      }
+      .severity-badge {
+        display: inline-block;
+        border-radius: 999px;
+        padding: 2px 10px;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: capitalize;
+      }
+      .severity-badge.severity-high {
+        background: #fee2e2;
+        color: #b91c1c;
+      }
+      .severity-badge.severity-medium {
+        background: #fef3c7;
+        color: #b45309;
+      }
+      .severity-badge.severity-low {
+        background: #dcfce7;
+        color: #166534;
+      }
+      .muted {
+        color: #6b7280;
+        font-size: 13px;
+      }
+      .tag-list {
+        margin: 8px 0 0 18px;
+        padding: 0;
+      }
+      .tag-list li {
+        margin: 3px 0;
+      }
+      .legend {
+        margin-top: 14px;
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        padding: 12px 14px;
+        background: #f9fafb;
+      }
+      .legend h3 {
+        margin: 0 0 8px 0;
+        font-size: 15px;
+      }
+      .legend-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        font-size: 13px;
+        margin-top: 6px;
+      }
+      pre {
+        overflow-x: auto;
+        white-space: pre-wrap;
+        background: #111827;
+        color: #f9fafb;
+        border-radius: 8px;
+        padding: 12px;
+      }
+      @media (max-width: 900px) {
+        .grid,
+        .summary {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Automated GTM Audit</h1>
+      <p class="muted">
+        Upload a GTM container JSON and run checks for duplicates, consent handling, naming standards, and media tag expiry.
+      </p>
+
+      <div class="grid">
+        <div>
+          <label for="containerFile">GTM Container JSON File</label>
+          <input id="containerFile" type="file" accept=".json,application/json" />
+        </div>
+      </div>
+
+      <button id="runAudit" class="primary">Run Audit</button>
+      <div class="controls">
+        <button id="expandAll" class="secondary" type="button">Expand all</button>
+        <button id="collapseAll" class="secondary" type="button">Collapse all</button>
+        <button id="downloadJson" class="secondary" disabled>Download JSON</button>
+        <button id="downloadCsv" class="secondary" disabled>Download CSV</button>
+      </div>
+      <p id="status" class="muted"></p>
+
+      <div class="legend">
+        <h3>Severity Legend</h3>
+        <div class="legend-row"><span class="severity-badge severity-high">high</span><span>Likely compliance or tracking risk. Examples: missing required consent exception trigger, expired media tags, UA deprecation.</span></div>
+        <div class="legend-row"><span class="severity-badge severity-medium">medium</span><span>Governance or implementation quality gap. Examples: naming violations, trigger-only consent on non-media/non-analytics tags.</span></div>
+        <div class="legend-row"><span class="severity-badge severity-low">low</span><span>Optimization opportunity with low immediate risk. Examples: cleanup-tag consolidation suggestions.</span></div>
+      </div>
+
+      <div id="summary" class="summary"></div>
+      <div id="findings"></div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+  </html>

@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: salesforce-gtm-audit-agent
+    runtime: node
+    plan: free
+    rootDir: .
+    buildCommand: npm install
+    startCommand: npm start
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NAMING_DOC_URL
+        value: https://docs.google.com/document/d/1QKrjWmRCHv7LU8J1V0cE0tobHsJA6ShvD8CjP_RDmdY/edit?tab=t.0

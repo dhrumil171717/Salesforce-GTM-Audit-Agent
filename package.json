@@ -1,0 +1,20 @@
+{
+  "name": "salesforce-gtm-audit-agent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Web app to audit GTM container JSON for duplicates, consent gaps, naming violations, and media expiry issues.",
+  "main": "src/gtm-audit-server.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node src/gtm-audit-server.js",
+    "audit:web": "node src/gtm-audit-server.js"
+  },
+  "dependencies": {
+    "express-rate-limit": "^7.5.0",
+    "express": "^4.21.2",
+    "helmet": "^8.1.0",
+    "multer": "^2.1.1"
+  }
+}
